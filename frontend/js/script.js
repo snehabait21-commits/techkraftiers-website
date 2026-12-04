@@ -13,7 +13,7 @@ $$('#menu a').forEach(function(a){a.onclick=function(){mn.classList.remove('open
 /* 3 COURSES
    Each row: [category, title, short description, icon, [topics], [[fee, duration] for Beginner, Intermediate, Advanced]]
    EDIT: the fees and durations are SAMPLE numbers. Replace them with your real ones before the site goes live. */
-var LV=['Beginner','Intermediate','Advanced'];
+var LV=[];
 var S=[
 ['mkt','Digital Marketing','Learn SEO, social media and ads to grow a business online.','📣',['SEO and Google Business Profile','Social media marketing','Google Ads and Meta Ads','Content and email marketing','Analytics and reporting'],[[15000,'2 Months'],[25000,'3 Months'],[40000,'5 Months']]],
 ['dev','Full Stack Web Development','Build complete websites and web apps, from the screen to the database.','🌐',['HTML, CSS and JavaScript','React','Node.js and Express','MongoDB database','Live project'],[[30000,'3 Months'],[45000,'5 Months'],[70000,'7 Months']]],
@@ -557,3 +557,17 @@ document.addEventListener('click',function(e){if(!dd.contains(e.target))dd.class
     io.observe(e);
   });
 })();
+
+/* HERO TITLE: letters drop in one by one */
+(function(){var h=$('#home h1');if(!h||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var i=0,base=$('#ld')?1.2:.15;
+h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());
+function split(n){[].slice.call(n.childNodes).forEach(function(c){
+if(c.nodeType===3){var f=document.createDocumentFragment();
+c.textContent.split('').forEach(function(ch){if(!ch.trim())return;var s=document.createElement('i');s.className='ltr';s.setAttribute('aria-hidden','true');s.style.setProperty('--d',(base+i*.07).toFixed(2)+'s');s.textContent=ch;f.appendChild(s);i++});
+c.replaceWith(f)}
+else if(c.nodeType===1)split(c)})}
+split(h)})();
+
+/* OUR PROGRAMS: 3D tilt on the two cards */
+if(window.VanillaTilt&&!red&&matchMedia('(hover:hover)').matches){VanillaTilt.init($$('.pgc'),{max:6,speed:500,glare:true,'max-glare':.18,scale:1.02})}

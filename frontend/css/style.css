@@ -787,3 +787,99 @@ nav a.pc:hover{background:rgba(245,158,11,.16);transform:none;box-shadow:none}
 /* floating Download Brochure side tab */
 .brtab{position:fixed;right:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;rotate:180deg;background:var(--amber);color:#1b1b1b;padding:18px 12px;border-radius:0 12px 12px 0;font-weight:600;text-decoration:none;z-index:50}
 @media(max-width:900px){.brtab{display:none}}
+
+/* OUR PROGRAMS (Digital Marketing and Data Science) */
+#services{background:var(--navy);color:#fff}
+#services .sh h2{color:#fff}
+#services .sh p{color:#b7c0d8}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:1100px;margin:0 auto}
+.pgc{background:var(--card);color:var(--fg);border-radius:18px;padding:34px;border-top:6px solid var(--amber);box-shadow:0 24px 50px rgba(0,0,0,.3);display:flex;flex-direction:column;transition:transform .3s}
+.pgc:hover{transform:translateY(-6px)}
+.pgh{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.pgh em{width:64px;height:64px;border-radius:16px;background:rgba(245,158,11,.18);display:grid;place-items:center;font-size:32px;font-style:normal}
+.pgh h3{font-size:44px}
+.pgc>p{color:var(--mut);margin:0 0 22px}
+.pgp{display:grid;gap:12px;margin-top:auto}
+.pgp a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border:2px solid var(--line);border-radius:12px;text-decoration:none;background:var(--bg);transition:border-color .2s,transform .2s,background .2s}
+.pgp a:hover{border-color:var(--amber);background:rgba(245,158,11,.1);transform:translateX(4px)}
+.pgp b{display:block;font:600 24px/1.1 'Teko'}
+.pgp small{display:block;color:var(--mut);font-size:14px}
+.pgp span{flex:none;color:var(--vio);font-weight:600;font-size:14px}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}.pgc{padding:26px}.pgh h3{font-size:36px}}
+
+/* MORE COURSES: the other courses, without the two main programs */
+#more{background:var(--sec)}
+.cd[data-c="mkt"],.cd[data-c="data"]{display:none}
+@media(max-width:600px){#more .fl::after{content:"Swipe to see more courses";flex:0 0 100%;text-align:center;font-size:13px;color:var(--mut);margin-top:6px}}
+
+@import url('https://googleapis.com');
+
+.tk-hero-title {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: clamp(2.5rem, 5vw, 4rem) !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: uppercase !important;
+  color: #ffffff !important;
+  margin: 0 0 20px 0 !important;
+}
+
+.tk-academy-highlight {
+  display: block !important;
+  width: fit-content !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  color: #00e5ff !important;
+  position: relative !important;
+  margin-top: 4px !important;
+}
+
+.tk-academy-highlight::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  bottom: -6px !important;
+  width: 100% !important;
+  height: 4px !important;
+  background-color: #00e5ff !important;
+  border-radius: 2px !important;
+}
+/* HERO TITLE: white TECHKRAFTIERS, blue ACADEMY with a line under it */
+#home h1{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(30px,4.6vw,64px);line-height:1.12;letter-spacing:.5px;text-transform:uppercase;color:#fff}
+#home h1 span{display:block;width:fit-content;margin-top:6px;padding-bottom:6px;border-bottom:6px solid #22d3ee;font-family:'Sora',sans-serif;font-style:normal;font-weight:700;font-size:1em;letter-spacing:.5px;line-height:1.12;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#22d3ee}
+
+/* HERO TITLE: ACADEMY in orange, glowing text and line */
+#home h1 span{color:#f59e0b;border-bottom-color:#f59e0b;animation:acglow 2.8s ease-in-out infinite}
+@keyframes acglow{
+0%,100%{text-shadow:0 0 8px rgba(245,158,11,.6),0 0 22px rgba(245,158,11,.4);box-shadow:0 10px 14px -8px rgba(245,158,11,.6)}
+50%{text-shadow:0 0 14px rgba(245,158,11,.95),0 0 38px rgba(245,158,11,.65),0 0 70px rgba(245,158,11,.4);box-shadow:0 12px 24px -8px rgba(245,158,11,1)}
+}
+/* HERO TITLE: letter by letter */
+#home h1{animation:none}
+#home h1 .ltr{display:inline-block;font-style:normal;transition:transform .25s cubic-bezier(.34,1.56,.64,1),color .25s;animation:ltrdrop .75s cubic-bezier(.34,1.56,.64,1) var(--d,0s) backwards;cursor:default}
+@keyframes ltrdrop{from{opacity:0;transform:translateY(-80px) rotate(-14deg)}to{opacity:1;transform:none}}
+#home h1 .ltr:hover{transform:translateY(-10px) scale(1.15);color:#f59e0b}
+#home h1 span .ltr:hover{color:#fff}
+/* HERO TITLE: underline closer to ACADEMY */
+#home h1 span{margin-top:2px;padding-bottom:0;line-height:.82}
+#home h1 span .ltr{line-height:.82}
+
+/* OUR PROGRAMS: more attractive cards */
+.pgc{position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.pgc::before{content:"";position:absolute;top:0;left:-130%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .9s;pointer-events:none;z-index:2}
+.pgc::after{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(rgba(245,158,11,.28),transparent 70%);pointer-events:none}
+.pgc:hover{transform:translateY(-8px);box-shadow:0 0 0 3px rgba(245,158,11,.6),0 34px 70px rgba(245,158,11,.28)}
+.pgc:hover::before{left:140%}
+.pgh em{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s,box-shadow .3s}
+.pgc:hover .pgh em{transform:rotate(-10deg) scale(1.15);background:var(--amber);box-shadow:0 0 26px rgba(245,158,11,.75)}
+.pgh h3{transition:color .3s}
+.pgc:hover .pgh h3{color:var(--vio)}
+.pgp a{position:relative;z-index:1}
+.pgp a:hover{transform:translateX(8px);box-shadow:0 10px 22px rgba(245,158,11,.25)}
+.pgp span{padding:8px 16px;border-radius:99px;background:rgba(124,58,237,.1);transition:background .25s,color .25s,transform .25s}
+.pgp a:hover span{background:var(--vio);color:#fff;transform:scale(1.06)}
+.pgp b{transition:color .25s}
+.pgp a:hover b{color:var(--vio)}
