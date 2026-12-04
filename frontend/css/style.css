@@ -883,3 +883,21 @@ nav a.pc:hover{background:rgba(245,158,11,.16);transform:none;box-shadow:none}
 .pgp a:hover span{background:var(--vio);color:#fff;transform:scale(1.06)}
 .pgp b{transition:color .25s}
 .pgp a:hover b{color:var(--vio)}
+/* COURSES DROPDOWN: clean layout on phones and small tablets */
+@media(max-width:1000px){
+.dd2{padding:0;margin:0}
+.dd2t{width:100%;justify-content:space-between}
+.mm{position:static;display:none;grid-template-columns:1fr!important;gap:10px;width:auto;padding:4px 0 14px;border:0;box-shadow:none;background:transparent;opacity:1;visibility:visible;transform:none}
+.dd2.open .mm{display:grid}
+.mmc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mmcat{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 8px;border:1px solid var(--line);border-radius:10px;font-size:14px;height:auto;min-height:0}
+.mmcat::before{display:none}
+.mmcat.on{background:var(--amber);color:#1b1b1b;border-color:var(--amber)}
+.mmp{grid-template-columns:1fr;gap:8px}
+nav a.pc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.pc b,.pc small{display:block;font:600 15px/1.35 'Poppins';margin:0}
+.pc small{font-weight:400;font-size:13px;color:var(--mut)}
+.pc small::before{content:none}
+.pc .go{margin-top:4px;font-size:13px}
+nav a.mmf{padding:12px 14px;font-size:14px}
+}
