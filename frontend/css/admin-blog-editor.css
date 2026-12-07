@@ -1,0 +1,283 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f5f6fa;
+    color: #1f2a44;
+}
+
+.editor-header {
+    background: #1f2a44;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.editor-header h2 {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.editor-header h2 span {
+    color: #f59e0b;
+}
+
+.editor-header p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #c4ccda;
+    margin-top: 4px;
+}
+
+.back-btn {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    background: #34415d;
+    padding: 11px 17px;
+    border-radius: 8px;
+}
+
+.editor-container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 40px 5%;
+}
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.page-heading h1 {
+    font-size: 27px;
+}
+
+.page-heading p {
+    color: #8992a3;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.editor-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 25px;
+    align-items: start;
+}
+
+.form-card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.form-card h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 20px 0 9px;
+}
+
+label:first-child {
+    margin-top: 0;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    border: 1px solid #e1e5ec;
+    padding: 13px 14px;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    color: #333;
+    background: white;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #f59e0b;
+}
+
+textarea {
+    resize: vertical;
+    line-height: 1.8;
+}
+
+#blogContent {
+    min-height: 350px;
+}
+
+.helper-text {
+    color: #929baa;
+    font-size: 11px;
+    margin-top: 9px;
+    line-height: 1.6;
+}
+
+.image-preview {
+    width: 100%;
+    height: 180px;
+    border: 2px dashed #d9dee8;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #929baa;
+    font-size: 11px;
+    text-align: center;
+    padding: 10px;
+    background: #fafbfc;
+    margin-bottom: 15px;
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#coverImageFile {
+    padding: 10px;
+    font-size: 11px;
+}
+
+.draft-btn,
+.publish-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.draft-btn {
+    background: #eef1f6;
+    color: #34415d;
+}
+
+.publish-btn {
+    background: #f59e0b;
+    color: white;
+}
+
+.draft-btn:hover {
+    background: #e1e6ef;
+}
+
+.publish-btn:hover {
+    background: #df8800;
+}
+
+.draft-btn:disabled,
+.publish-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#formMessage {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+@media (max-width: 900px) {
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .editor-sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .editor-sidebar .form-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .editor-header {
+        padding: 18px 5%;
+        gap: 12px;
+    }
+
+    .editor-header h2 {
+        font-size: 16px;
+    }
+
+    .back-btn {
+        font-size: 11px;
+        padding: 9px;
+    }
+
+    .editor-container {
+        padding: 25px 4%;
+    }
+
+    .editor-sidebar {
+        display: block;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+}
+.featured-option {
+    margin-top: 22px;
+    padding: 15px;
+    background: #f8f9fc;
+    border: 1px solid #e2e6ef;
+    border-radius: 10px;
+}
+
+.featured-option label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.featured-option input {
+    width: 17px;
+    height: 17px;
+    margin-top: 3px;
+    accent-color: #f59e0b;
+}
+
+.featured-option span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.featured-option strong {
+    font-size: 13px;
+    color: #1f2a44;
+}
+
+.featured-option small {
+    font-size: 11px;
+    color: #777;
+}

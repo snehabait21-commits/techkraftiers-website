@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Editor | Techkraftiers Academy</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin-blog-editor.css">
+</head>
+<body>
+
+<div class="editor-page">
+
+    <header class="editor-header">
+        <div>
+            <h2>Techkraftiers <span>Academy</span></h2>
+            <p>Blog Management</p>
+        </div>
+
+        <a href="admin-dashboard.html" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </header>
+
+    <main class="editor-container">
+
+        <div class="page-heading">
+            <div>
+                <h1 id="editorHeading">Create New Blog</h1>
+                <p>Write, edit and publish your academy articles.</p>
+            </div>
+        </div>
+
+        <form id="blogForm">
+
+            <div class="editor-layout">
+
+                <!-- LEFT: ARTICLE DETAILS -->
+                <section class="editor-main">
+
+                    <div class="form-card">
+                        <label for="blogTitle">Blog Title *</label>
+                        <input
+                            type="text"
+                            id="blogTitle"
+                            placeholder="Enter an attractive blog title"
+                            required
+                        >
+
+                        <label for="blogExcerpt">Short Description *</label>
+                        <textarea
+                            id="blogExcerpt"
+                            rows="3"
+                            placeholder="Write a short introduction for your blog..."
+                            required
+                        ></textarea>
+
+                        <label for="blogContent">Article Content *</label>
+                        <textarea
+                            id="blogContent"
+                            rows="18"
+                            placeholder="Start writing your complete blog article here..."
+                            required
+                        ></textarea>
+
+                        <p class="helper-text">
+                            You can use paragraphs and headings. HTML formatting support will be added separately.
+                        </p>
+                    </div>
+
+                </section>
+
+                <!-- RIGHT: SETTINGS -->
+                <aside class="editor-sidebar">
+
+                    <div class="form-card">
+                        <h3>Publish Settings</h3>
+
+                        <label for="blogCategory">Category *</label>
+                        <select id="blogCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Data Analytics">Data Analytics</option>
+                            <option value="Digital Marketing">Digital Marketing</option>
+                            <option value="Artificial Intelligence">Artificial Intelligence</option>
+                            <option value="Machine Learning">Machine Learning</option>
+                            <option value="Cyber Security">Cyber Security</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Career Guidance">Career Guidance</option>
+                            <option value="Technology">Technology</option>
+                        </select>
+
+                        <label for="blogAuthor">Author</label>
+                        <input
+                            type="text"
+                            id="blogAuthor"
+                            value="Techkraftiers Academy"
+                        >
+
+                        <label for="readTime">Reading Time (minutes)</label>
+                        <input
+                            type="number"
+                            id="readTime"
+                            min="1"
+                            value="5"
+                        >
+                        <div class="featured-option">
+    <label>
+        <input type="checkbox" id="isFeatured">
+        <span>
+            <strong>Show as Featured Article</strong>
+            <small>Display this blog in the Featured Article section.</small>
+        </span>
+    </label>
+</div>
+                    </div>
+
+                    <div class="form-card">
+                        <h3>Featured Image</h3>
+
+                        <div class="image-preview" id="imagePreview">
+                            <span>Image preview will appear here</span>
+                        </div>
+
+                        <input
+                            type="file"
+                            id="coverImageFile"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+
+                        <p class="helper-text">
+                            JPG, PNG or WEBP. Maximum size: 5 MB.
+                        </p>
+                    </div>
+
+                    <div class="form-card">
+                        <h3>Publish Your Blog</h3>
+
+                        <button type="button" class="draft-btn" id="saveDraftBtn">
+                            Save as Draft
+                        </button>
+
+                        <button type="button" class="publish-btn" id="publishBtn">
+                            Publish Blog
+                        </button>
+
+                        <p id="formMessage"></p>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </form>
+
+    </main>
+</div>
+
+<script src="js/admin-blog-editor.js"></script>
+
+</body>
+</html>

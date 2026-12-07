@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/gallery.css">
 </head>
 <body>
 <!-- LOGO LOADER -->
@@ -54,7 +55,10 @@
 <a class="mmf" href="#quiz">Not sure which one to pick? <b>Take the quick quiz</b></a>
 </div>
 </div>
-<a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+<a href="#about">About</a>
+<a href="#faq">FAQ</a>
+<a href="blogs.html">Blogs</a>
+<a href="#contact">Contact</a>
 <button class="tgl" id="tgl" aria-label="Switch light or dark mode">🌙</button>
 <a href="#contact" class="bt sm navcta">Enquiry</a>
 </nav>
@@ -229,6 +233,97 @@ Our goal is to bridge the gap between academic knowledge and real-world industry
 <div class="cq"><h2>Founder Speak</h2><p>"At Techkraftiers Academy, we believe that the right skills can transform careers and create opportunities. Our goal is not just to teach technology but to help students understand, practice, and apply their knowledge in the real world.</p><p>We are committed to providing quality education, practical training, and the right guidance to help every learner move confidently towards a successful career."</p><b>Manish Athawale</b><br><small>Founder, Techkraftiers Digital</small></div>
 </div></div></section>
 
+
+<!-- ================= GALLERY SECTION ================= -->
+<section class="home-gallery" id="gallery">
+
+    <div class="gallery-container">
+
+        <div class="gallery-heading">
+            <span class="gallery-subtitle">LIFE AT TECHKRAFTIERS</span>
+
+            <h2>
+                Moments That <span>Inspire Growth</span>
+            </h2>
+
+            <p>
+                A glimpse into our learning environment,
+                creative workshops and memorable experiences.
+            </p>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="gallery-filters">
+            <button class="gallery-filter active" data-filter="all">All</button>
+            <button class="gallery-filter" data-filter="training">Training</button>
+            <button class="gallery-filter" data-filter="workshop">Workshops</button>
+            <button class="gallery-filter" data-filter="campus">Campus Life</button>
+            <button class="gallery-filter" data-filter="events">Events</button>
+        </div>
+
+        <!-- GALLERY GRID -->
+        <!-- CONTINUOUS SLIDING GALLERY -->
+<div class="gallery-marquee">
+    <div class="gallery-grid">
+
+            <div class="gallery-item large gallery-side" data-category="training">
+                <img src="images/gallery/td.webp" alt="Practical training">
+                <div class="gallery-overlay">
+                    <span>TRAINING</span>
+                    <h3>Learning Through Practice</h3>
+                </div>
+            </div>
+
+            <div class="gallery-item gallery-middle" data-category="workshop">
+                <img src="images/gallery/td2.webp" alt="Workshop">
+                <div class="gallery-overlay">
+                    <span>WORKSHOPS</span>
+                    <h3>Ideas Into Action</h3>
+                </div>
+            </div>
+
+            <div class="gallery-item gallery-side" data-category="campus">
+                <img src="images/gallery/td3.webp" alt="Campus life">
+                <div class="gallery-overlay">
+                    <span>CAMPUS LIFE</span>
+                    <h3>Our Learning Space</h3>
+                </div>
+            </div>
+
+            <div class="gallery-item gallery-middle" data-category="events">
+               <img src="images/gallery/td3.webp" alt="Campus life">
+                <div class="gallery-overlay">
+                    <span>EVENTS</span>
+                    <h3>Memories Together</h3>
+                </div>
+            </div>
+
+            <div class="gallery-item wide gallery-side" data-category="training">
+                <img src="images/gallery/td6.jpg" alt="Student training">
+                <div class="gallery-overlay">
+                    <span>TRAINING</span>
+                    <h3>Building Future Skills</h3>
+                </div>
+            </div>
+
+<div class="gallery-item" data-category="events">
+    <img src="images/gallery/td5.jpg" alt="Academy celebration">
+    <div class="gallery-overlay">
+        <span>EVENTS</span>
+        <h3>Celebrating Together</h3>
+    </div>
+</div>
+
+
+            </div>
+</div>
+
+
+    </div>
+</section>
+<!-- ================= END GALLERY ================= -->
+
+
 <!-- CTA BANNER -->
 <section class="cta"><div class="w rv">
 <h2>Ready to Build Your Future?</h2>
@@ -390,5 +485,6 @@ Our goal is to bridge the gap between academic knowledge and real-world industry
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
 <script src="js/script.js"></script>
+<script src="js/gallery.js"></script>
 </body>
 </html>

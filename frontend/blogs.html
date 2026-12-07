@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blogs | Techkraftiers Academy</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/blogs.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="nav">
+
+    <div class="tb">
+        <div class="tbi">
+            <div class="soc">
+                <span>Follow us:</span>
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="X">𝕏</a>
+                <a href="#" aria-label="Instagram">◎</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+            </div>
+
+            <div class="tc">
+                <a href="tel:+917738415492">☎ +91 7738415492</a>
+                <a href="mailto:info@techkraftiersdigital.in">
+                    ✉ info@techkraftiersdigital.in
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="w">
+
+        <a class="logo" href="index.html">
+            <img src="images/logooo.jpeg"
+                 alt="Techkraftiers Academy">
+        </a>
+
+        <button class="burger" aria-label="Open menu"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="menu">
+
+            <a href="index.html">Home</a>
+
+            <div class="dd2" id="cdd">
+                <a href="index.html#services" class="dd2t"
+                   aria-haspopup="true" aria-expanded="false">
+                    Courses<i></i>
+                </a>
+
+                <div class="mm">
+                    <div class="mmc">
+                        <button type="button" class="mmcat on"
+                                data-m="dm">
+                            <em>📣</em>Digital Marketing
+                            <small>2 programs</small>
+                        </button>
+
+                        <button type="button" class="mmcat"
+                                data-m="ds">
+                            <em>📊</em>Data Science
+                            <small>2 programs</small>
+                        </button>
+                    </div>
+
+                    <div class="mmp on" data-m="dm">
+                        <a class="pc" href="digital-marketing-advanced.html">
+                            <em>🚀</em>
+                            <b>Advanced Program</b>
+                            <small>in Digital Marketing</small>
+                            <span class="go">View details</span>
+                        </a>
+
+                        <a class="pc" href="digital-marketing-executive.html">
+                            <em>💼</em>
+                            <b>Executive Program</b>
+                            <small>in Digital Marketing</small>
+                            <span class="go">View details</span>
+                        </a>
+                    </div>
+
+                    <div class="mmp" data-m="ds">
+                        <a class="pc" href="data-science-advanced.html">
+                            <em>🚀</em>
+                            <b>Advanced Program</b>
+                            <small>in Data Science</small>
+                            <span class="go">View details</span>
+                        </a>
+
+                        <a class="pc" href="data-science-executive.html">
+                            <em>💼</em>
+                            <b>Executive Program</b>
+                            <small>in Data Science</small>
+                            <span class="go">View details</span>
+                        </a>
+                    </div>
+
+                    <a class="mmf" href="index.html#quiz">
+                        Not sure which one to pick?
+                        <b>Take the quick quiz</b>
+                    </a>
+                </div>
+            </div>
+
+            <a href="index.html#about">About</a>
+            <a href="index.html#faq">FAQ</a>
+            <a href="blogs.html" class="on">Blogs</a>
+            <a href="index.html#contact">Contact</a>
+
+            <button class="tgl" id="tgl"
+                    aria-label="Switch light or dark mode">🌙</button>
+
+            <a href="index.html#contact" class="bt sm navcta">
+                Enquiry
+            </a>
+
+        </nav>
+    </div>
+</header>
+
+
+<!-- BLOG HERO -->
+<section class="blog-hero">
+
+    <div class="blog-hero-content">
+
+        <span class="blog-label">
+            <span></span> TECHKRAFTIERS KNOWLEDGE HUB
+        </span>
+
+        <h1>
+            Explore Ideas.<br>
+            Learn <span>Something New.</span>
+        </h1>
+
+        <p>
+            Discover insights, practical guides and the latest trends
+            in technology, data science, digital marketing and beyond.
+        </p>
+
+        <a href="#latest-blogs" class="blog-hero-btn">
+            Explore Articles <span>→</span>
+        </a>
+
+    </div>
+
+    <div class="blog-hero-decoration">
+        <div class="hero-circle circle-one"></div>
+        <div class="hero-circle circle-two"></div>
+        <div class="hero-orbit">✦</div>
+        <div class="hero-code">
+            &lt;/&gt;
+        </div>
+        <div class="hero-small-card">
+            <span>✦</span>
+            Learn. Build. Grow.
+        </div>
+    </div>
+
+</section>
+
+
+<!-- FEATURED BLOG -->
+<section class="featured-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-tag">EDITOR'S PICK</span>
+            <h2>Featured <span>Article</span></h2>
+        </div>
+    </div>
+
+    
+<a href="blog-detail.html" class="featured-card" id="featuredBlog">
+
+    <div class="featured-image">
+        <img id="featuredImage" src="images/logooo.jpeg" alt="Featured Article">
+        <span class="featured-badge">FEATURED</span>
+    </div>
+
+    <div class="featured-content">
+
+        <span class="blog-category" id="featuredCategory">
+            FEATURED ARTICLE
+        </span>
+
+        <h3 id="featuredTitle">Loading featured article...</h3>
+
+        <p id="featuredExcerpt"></p>
+
+        <div class="blog-meta">
+            <span id="featuredDate"></span>
+            <span id="featuredAuthor"></span>
+        </div>
+
+        <span class="read-link">Read Full Article →</span>
+
+    </div>
+
+</a>
+
+
+</section>
+
+
+<!-- LATEST BLOGS -->
+<section class="latest-section" id="latest-blogs">
+
+    <div class="section-heading latest-heading">
+
+        <div>
+            <span class="section-tag">OUR KNOWLEDGE HUB</span>
+            <h2>Explore Our <span>Latest Blogs</span></h2>
+            <p>
+                Stay updated with knowledge, ideas and practical insights.
+            </p>
+        </div>
+
+        <div class="blog-search">
+            <span>⌕</span>
+            <input type="text" id="blogSearch"
+                   placeholder="Search articles...">
+        </div>
+
+    </div>
+
+
+    <!-- CATEGORY FILTERS -->
+    <div class="blog-filters">
+
+        <button class="filter-btn active" data-category="all">
+            All Articles
+        </button>
+
+        <button class="filter-btn" data-category="data-science">
+            Data Science
+        </button>
+
+        <button class="filter-btn" data-category="ai">
+            Artificial Intelligence
+        </button>
+
+        <button class="filter-btn" data-category="web-development">
+            Web Development
+        </button>
+
+        <button class="filter-btn" data-category="digital-marketing">
+            Digital Marketing
+        </button>
+
+        <button class="filter-btn" data-category="career">
+            Career Guidance
+        </button>
+
+    </div>
+
+
+    <!-- BLOG CARDS -->
+    <div class="blog-grid" id="blogGrid">
+
+
+        <article class="blog-card" data-category="data-science">
+
+            <a href="blog-detail.html?id=2" class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=85"
+                     alt="Data analytics dashboard">
+                <span class="image-arrow">↗</span>
+            </a>
+
+            <div class="blog-card-content">
+
+                <span class="blog-category">DATA SCIENCE</span>
+
+                <h3>
+                    <a href="blog-detail.html?id=2">
+                        What Is Data Analytics and Why Is It Important?
+                    </a>
+                </h3>
+
+                <p>
+                    Understand how businesses use data to make
+                    smarter decisions and improve performance.
+                </p>
+
+                <div class="blog-card-footer">
+                    <span>📅 Dec 02, 2026</span>
+                    <a href="blog-detail.html?id=2">Read More →</a>
+                </div>
+
+            </div>
+        </article>
+
+
+        <article class="blog-card" data-category="ai">
+
+            <a href="blog-detail.html?id=3" class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=85"
+                     alt="Artificial intelligence">
+                <span class="image-arrow">↗</span>
+            </a>
+
+            <div class="blog-card-content">
+
+                <span class="blog-category">ARTIFICIAL INTELLIGENCE</span>
+
+                <h3>
+                    <a href="blog-detail.html?id=3">
+                        How Artificial Intelligence Is Changing Our World
+                    </a>
+                </h3>
+
+                <p>
+                    Discover how AI is transforming industries,
+                    businesses and everyday life.
+                </p>
+
+                <div class="blog-card-footer">
+                    <span>📅 Dec 01, 2026</span>
+                    <a href="blog-detail.html?id=3">Read More →</a>
+                </div>
+
+            </div>
+        </article>
+
+
+        <article class="blog-card" data-category="web-development">
+
+            <a href="blog-detail.html?id=4" class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=85"
+                     alt="Web development workspace">
+                <span class="image-arrow">↗</span>
+            </a>
+
+            <div class="blog-card-content">
+
+                <span class="blog-category">WEB DEVELOPMENT</span>
+
+                <h3>
+                    <a href="blog-detail.html?id=4">
+                        How to Start Your Journey in Web Development
+                    </a>
+                </h3>
+
+                <p>
+                    Learn about essential web technologies and
+                    the skills required to build modern websites.
+                </p>
+
+                <div class="blog-card-footer">
+                    <span>📅 Nov 28, 2026</span>
+                    <a href="blog-detail.html?id=4">Read More →</a>
+                </div>
+
+            </div>
+        </article>
+
+
+        <article class="blog-card" data-category="digital-marketing">
+
+            <a href="blog-detail.html?id=5" class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=85"
+                     alt="Digital marketing analytics">
+                <span class="image-arrow">↗</span>
+            </a>
+
+            <div class="blog-card-content">
+
+                <span class="blog-category">DIGITAL MARKETING</span>
+
+                <h3>
+                    <a href="blog-detail.html?id=5">
+                        Digital Marketing Skills Every Beginner Should Learn
+                    </a>
+                </h3>
+
+                <p>
+                    Discover SEO, social media, content marketing
+                    and other important digital skills.
+                </p>
+
+                <div class="blog-card-footer">
+                    <span>📅 Nov 25, 2026</span>
+                    <a href="blog-detail.html?id=5">Read More →</a>
+                </div>
+
+            </div>
+        </article>
+
+
+        <article class="blog-card" data-category="career">
+
+            <a href="blog-detail.html?id=6" class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=85"
+                     alt="Career and teamwork">
+                <span class="image-arrow">↗</span>
+            </a>
+
+            <div class="blog-card-content">
+
+                <span class="blog-category">CAREER GUIDANCE</span>
+
+                <h3>
+                    <a href="blog-detail.html?id=6">
+                        How to Build a Strong Career as a Fresher
+                    </a>
+                </h3>
+
+                <p>
+                    Explore practical tips for improving your
+                    skills, resume and interview confidence.
+                </p>
+
+                <div class="blog-card-footer">
+                    <span>📅 Nov 20, 2026</span>
+                    <a href="blog-detail.html?id=6">Read More →</a>
+                </div>
+
+            </div>
+        </article>
+
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        No articles found. Try another search.
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="blog-cta">
+
+    <div>
+        <span>READY TO BUILD YOUR FUTURE?</span>
+        <h2>Learn Today. Lead Tomorrow.</h2>
+        <p>
+            Upgrade your skills with practical training and
+            industry-focused learning.
+        </p>
+    </div>
+
+    <a href="index.html#services">
+        Explore Our Courses →
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="blog-footer">
+
+    <div class="footer-inner">
+
+        <div class="footer-brand">
+            <img src="images/logooo.jpeg" alt="Techkraftiers Academy">
+            <p>
+                Building skills. Creating opportunities.
+                Empowering the next generation of professionals.
+            </p>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About Us</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+
+        <div>
+            <h4>Explore</h4>
+            <a href="index.html#services">Courses</a>
+            <a href="#latest-blogs">Latest Articles</a>
+            <a href="index.html#faq">FAQs</a>
+        </div>
+
+        <div>
+            <h4>Contact Us</h4>
+            <a href="tel:+917738415492">+91 7738415492</a>
+            <a href="mailto:info@techkraftiersdigital.in">
+                info@techkraftiersdigital.in
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Techkraftiers Academy. All Rights Reserved.
+    </div>
+
+</footer>
+
+
+<script src="js/blogs.js"></script>
+
+</body>
+</html>
