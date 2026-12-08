@@ -23,10 +23,16 @@ app.use(helmet({
     contentSecurityPolicy: false
 }));
 
+
 app.use(cors({
-    origin: "https://techkraftiers.netlify.app",
+    origin: [
+        "https://techkraftiers.netlify.app",
+        "http://127.0.0.1:5502",
+        "http://localhost:5502"
+    ],
     credentials: true
 }));
+
 
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));

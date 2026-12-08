@@ -22,13 +22,16 @@
             <small>ADMIN PANEL</small>
         </div>
 
-        <nav>
+        
+<nav>
     <a href="#" class="active">▦ Dashboard</a>
     <a href="#blogs">▤ All Blogs</a>
     <a href="#blogs" id="addBlogNav">＋ Add New Blog</a>
+    <a href="#jobs" id="jobsNav">▣ Manage Jobs</a>
     <a href="#enquiries" id="enquiriesNav">✉ Enquiries</a>
     <a href="index.html">↗ View Website</a>
 </nav>
+
 
         <button id="logoutBtn" class="logout">↪ Logout</button>
 
@@ -139,6 +142,41 @@
             <tbody id="enquiryTableBody">
                 <tr>
                     <td colspan="7">Loading enquiries...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- JOB MANAGEMENT -->
+<section class="blog-section" id="jobs" style="display: none;">
+
+    <div class="section-heading">
+        <div>
+            <h2>Manage Job Openings</h2>
+            <p>Create and manage career opportunities at Techkraftiers Academy.</p>
+        </div>
+
+        <button class="add-btn" id="addJobBtn">+ Add New Opening</button>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Job Title</th>
+                    <th>Category</th>
+                    <th>Employment Type</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="jobTableBody">
+                <tr>
+                    <td colspan="6">Loading job openings...</td>
                 </tr>
             </tbody>
         </table>

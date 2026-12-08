@@ -100,6 +100,74 @@ async function loadBlogs() {
 
 
 // =====================================
+// LOAD JOB OPENINGS
+// =====================================
+
+async function loadJobs() {
+
+    const tableBody = document.getElementById("jobTableBody");
+
+    tableBody.innerHTML = `
+        <tr>
+            <td colspan="6">Loading job openings...</td>
+        </tr>
+    `;
+
+    try {
+
+        const response = await fetch(`${API_URL}/api/jobs/admin/all`, {
+            credentials: "include"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load jobs");
+        }
+
+        const jobs = data.jobs || [];
+
+        if (jobs.length === 0) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="6">No job openings yet. Add your first opening!</td>
+                </tr>
+            `;
+            return;
+        }
+
+        tableBody.innerHTML = jobs.map(job => `
+            <tr>
+                <td>${escapeHTML(job.title)}</td>
+                <td>${escapeHTML(job.category)}</td>
+                <td>${escapeHTML(job.employmentType)}</td>
+                <td>${escapeHTML(job.location)}</td>
+                <td>${escapeHTML(job.status)}</td>
+                <td>
+                    <button class="edit-job-btn" data-id="${escapeHTML(job._id)}">
+                        Edit
+                    </button>
+
+                    <button class="delete-job-btn" data-id="${escapeHTML(job._id)}">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `).join("");
+
+    } catch (error) {
+
+        console.error("Job loading error:", error);
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="6">Unable to load job openings.</td>
+            </tr>
+        `;
+    }
+}
+
+// =====================================
 // LOAD ENQUIRIES
 // =====================================
 
@@ -265,28 +333,44 @@ document.getElementById("enquiryTableBody").addEventListener("click", async (eve
 
 const blogsSection = document.getElementById("blogs");
 const enquiriesSection = document.getElementById("enquiries");
+const jobsSection = document.getElementById("jobs");
 
 const navLinks = document.querySelectorAll(".sidebar nav a");
+
 
 function showSection(section) {
 
     blogsSection.style.display = section === "blogs" ? "block" : "none";
     enquiriesSection.style.display = section === "enquiries" ? "block" : "none";
+    jobsSection.style.display = section === "jobs" ? "block" : "none";
 
     navLinks.forEach(link => link.classList.remove("active"));
 
     if (section === "enquiries") {
         document.getElementById("enquiriesNav").classList.add("active");
         loadEnquiries();
+
+        } else if (section === "jobs") {
+    document.getElementById("jobsNav").classList.add("active");
+    loadJobs();
+
+
+
     } else {
         document.querySelector('.sidebar nav a[href="#blogs"]').classList.add("active");
         loadBlogs();
     }
 }
 
+
 document.getElementById("enquiriesNav").addEventListener("click", (event) => {
     event.preventDefault();
     showSection("enquiries");
+});
+
+document.getElementById("jobsNav").addEventListener("click", (event) => {
+    event.preventDefault();
+    showSection("jobs");
 });
 
 document.querySelector('.sidebar nav a[href="#blogs"]').addEventListener("click", (event) => {
