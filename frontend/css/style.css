@@ -901,3 +901,657 @@ nav a.pc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;paddi
 .pc .go{margin-top:4px;font-size:13px}
 nav a.mmf{padding:12px 14px;font-size:14px}
 }
+
+/* =====================================
+   TECHKRAFTIERS CERTIFICATES SECTION
+===================================== */
+
+.certificate-section {
+    position: relative;
+    padding: 100px 20px;
+    background: var(--sec);
+    color: var(--fg);
+    overflow: hidden;
+}
+
+.certificate-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.certificate-content {
+    position: relative;
+    z-index: 2;
+}
+
+.certificate-label {
+    display: inline-block;
+    color: var(--vio);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.certificate-content h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: var(--fg);
+}
+
+.certificate-content h2 span {
+    color: var(--amber);
+}
+
+.certificate-description {
+    max-width: 520px;
+    color: var(--mut);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.certificate-benefits {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.certificate-benefit {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--fg);
+}
+
+.benefit-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, .14);
+    color: var(--amber);
+    font-size: 19px;
+}
+
+.certificate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    background: var(--amber);
+    color: #1b1b1b;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.certificate-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(245, 158, 11, .3);
+}
+
+.certificate-btn span {
+    font-size: 20px;
+}
+
+.certificate-visual {
+    position: relative;
+    padding: 20px;
+}
+
+.certificate-image-wrap {
+    position: relative;
+    z-index: 1;
+    padding: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, .18);
+    transform: rotate(2deg);
+    transition: .4s ease;
+}
+
+.certificate-image-wrap:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.certificate-image-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 9px;
+}
+
+.certificate-decoration {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -5px;
+    top: -5px;
+    border: 3px solid var(--amber);
+    border-radius: 22px;
+    opacity: .45;
+}
+
+/* TABLETS */
+@media (max-width: 900px) {
+    .certificate-section {
+        padding: 75px 20px;
+    }
+
+    .certificate-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .certificate-content {
+        text-align: center;
+    }
+
+    .certificate-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .certificate-benefits {
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: left;
+    }
+
+    .certificate-visual {
+        max-width: 650px;
+        width: 100%;
+        margin: auto;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .certificate-section {
+        padding: 60px 18px;
+    }
+
+    .certificate-content h2 {
+        font-size: 32px;
+    }
+
+    .certificate-description {
+        font-size: 14px;
+    }
+
+    .certificate-benefit {
+        font-size: 13px;
+    }
+
+    .certificate-btn {
+        padding: 13px 18px;
+        font-size: 14px;
+    }
+
+    .certificate-visual {
+        padding: 12px;
+    }
+}
+
+/* =====================================
+   CERTIFICATES SECTION - BLUE DESIGN
+===================================== */
+
+.certificate-section {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #1f2a44 0%, #2d2a63 100%);
+    color: #fff;
+}
+
+.certificate-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+/* LEFT CONTENT */
+
+.certificate-content {
+    position: relative;
+    z-index: 2;
+}
+
+.certificate-label {
+    display: inline-block;
+    color: #f59e0b;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.certificate-content h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(34px, 4vw, 50px);
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.certificate-content h2 span {
+    color: #f59e0b;
+}
+
+.certificate-description {
+    max-width: 500px;
+    color: #c5cde0;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+/* BENEFITS */
+
+.certificate-benefits {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.certificate-benefit {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.benefit-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, .16);
+    font-size: 19px;
+}
+
+/* BUTTON */
+
+.certificate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    background: #f59e0b;
+    color: #1f2a44;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.certificate-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(245, 158, 11, .3);
+}
+
+.certificate-btn span {
+    font-size: 20px;
+}
+
+/* RIGHT CERTIFICATE IMAGE */
+
+.certificate-visual {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.certificate-image-wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 16px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.3);
+    transition: transform .4s ease;
+}
+
+.certificate-image-wrap:hover {
+    transform: translateY(-7px) rotate(-1deg);
+}
+
+.certificate-image-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.414 / 1;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 6px;
+}
+
+.certificate-decoration {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: 0;
+    top: 0;
+    border: 3px solid #f59e0b;
+    border-radius: 22px;
+    opacity: .65;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .certificate-section {
+        padding: 75px 20px;
+    }
+
+    .certificate-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .certificate-content {
+        text-align: center;
+    }
+
+    .certificate-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .certificate-benefits {
+        max-width: 430px;
+        margin: 0 auto 30px;
+        text-align: left;
+    }
+
+    .certificate-visual {
+        max-width: 600px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .certificate-section {
+        padding: 60px 18px;
+    }
+
+    .certificate-content h2 {
+        font-size: 32px;
+    }
+
+    .certificate-description {
+        font-size: 14px;
+    }
+
+    .certificate-benefit {
+        font-size: 13px;
+    }
+
+    .certificate-visual {
+        padding: 12px;
+    }
+
+    .certificate-image-wrap {
+        padding: 10px;
+    }
+}
+/* Remove the extra square behind certificate */
+.certificate-decoration {
+    display: none;
+}
+
+/* CERTIFICATE IMAGE INTERACTION */
+
+.certificate-image-wrap {
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.certificate-image-wrap:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 30px 65px rgba(0, 0, 0, .4);
+}
+
+.certificate-image-link {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.certificate-image-link img {
+    display: block;
+    width: 100%;
+    transition: transform .5s ease;
+}
+
+.certificate-image-link:hover img {
+    transform: scale(1.06);
+}
+
+.certificate-zoom {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    padding: 9px 14px;
+    border-radius: 6px;
+    background: rgba(31, 42, 68, .9);
+    color: #fff;
+    font-size: 12px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: .3s ease;
+}
+
+.certificate-image-link:hover .certificate-zoom {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =====================================
+   UPCOMING BATCHES - PREMIUM CARDS
+===================================== */
+
+.upcoming-section {
+    padding: 90px 20px;
+    background: var(--sec);
+    color: var(--fg);
+}
+
+.upcoming-container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.upcoming-heading {
+    margin-bottom: 42px;
+}
+
+.upcoming-heading > span {
+    color: var(--vio);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.upcoming-heading h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(32px, 4vw, 46px);
+    margin: 12px 0;
+    color: var(--fg);
+}
+
+.upcoming-heading p {
+    color: var(--mut);
+    font-size: 15px;
+}
+
+.upcoming-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.upcoming-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--amber);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.07);
+    transition: .35s ease;
+}
+
+.upcoming-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 40px rgba(0,0,0,.13);
+    border-color: var(--amber);
+}
+
+.upcoming-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 26px;
+}
+
+.course-number {
+    font-family: 'Teko', sans-serif;
+    font-size: 34px;
+    line-height: 1;
+    color: var(--vio);
+}
+
+.coming-badge {
+    background: rgba(245,158,11,.13);
+    color: #b77908;
+    border: 1px solid rgba(245,158,11,.4);
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.upcoming-card h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 26px;
+    color: var(--fg);
+    margin-bottom: 12px;
+}
+
+.course-description {
+    color: var(--mut);
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 52px;
+    margin-bottom: 24px;
+}
+
+.batch-details {
+    display: grid;
+    gap: 15px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.batch-details div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.batch-details strong {
+    color: var(--fg);
+}
+
+.batch-details span {
+    color: var(--mut);
+}
+
+.batch-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 14px 20px;
+    background: var(--amber);
+    color: #1f2a44;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    transition: .3s ease;
+}
+
+.batch-btn:hover {
+    background: var(--vio);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.batch-btn span {
+    font-size: 18px;
+}
+
+/* TABLET AND MOBILE */
+
+@media(max-width: 760px) {
+    .upcoming-section {
+        padding: 65px 18px;
+    }
+
+    .upcoming-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .upcoming-card {
+        padding: 26px;
+    }
+
+    .course-description {
+        min-height: auto;
+    }
+}
+
+@media(max-width: 480px) {
+    .upcoming-card h3 {
+        font-size: 23px;
+    }
+
+    .batch-details div {
+        font-size: 13px;
+    }
+}
