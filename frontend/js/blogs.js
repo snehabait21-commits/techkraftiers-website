@@ -1,4 +1,6 @@
 
+const API_URL = "https://techkraftiers-backend.onrender.com";
+
 const filterButtons = document.querySelectorAll(".filter-btn");
 const blogGrid = document.getElementById("blogGrid");
 const searchInput = document.getElementById("blogSearch");
@@ -100,7 +102,7 @@ function renderBlogs() {
 
 async function loadBlogs() {
     try {
-        const response = await fetch("/api/blogs");
+        const response = await fetch(`${API_URL}/api/blogs`);
 
         if (!response.ok) {
             throw new Error("Unable to load published blogs");
@@ -139,7 +141,7 @@ async function loadFeaturedBlog() {
     const featuredCard = document.getElementById("featuredBlog");
 
     try {
-        const response = await fetch("/api/blogs/featured");
+        const response = await fetch(`${API_URL}/api/blogs/featured`);
         const data = await response.json();
 
         if (!response.ok || !data.blog) {
@@ -185,5 +187,4 @@ async function loadFeaturedBlog() {
 }
 
 loadFeaturedBlog();
-
 loadBlogs();

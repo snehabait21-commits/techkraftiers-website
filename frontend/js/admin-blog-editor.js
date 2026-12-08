@@ -1,4 +1,6 @@
 
+const API_URL = "https://techkraftiers-backend.onrender.com";
+
 const blogForm = document.getElementById("blogForm");
 const message = document.getElementById("formMessage");
 const imageInput = document.getElementById("coverImageFile");
@@ -17,7 +19,9 @@ let saving = false;
 // Check admin login
 async function checkAdmin() {
     try {
-        const response = await fetch("/api/auth/me");
+        const response = await fetch(`${API_URL}/api/auth/me`, {
+            credentials: "include"
+        });
 
         if (!response.ok) {
             window.location.href = "admin-login.html";
@@ -69,8 +73,9 @@ async function uploadImage() {
     const formData = new FormData();
     formData.append("image", file);
 
-    const response = await fetch("/api/admin/upload", {
+    const response = await fetch(`${API_URL}/api/admin/upload`, {
         method: "POST",
+        credentials: "include",
         body: formData
     });
 
@@ -88,7 +93,10 @@ async function loadBlogForEditing() {
     if (!editId) return;
 
     try {
-        const response = await fetch("/api/admin/blogs");
+        const response = await fetch(`${API_URL}/api/admin/blogs`, {
+            credentials: "include"
+        });
+
         const data = await response.json();
 
         if (!response.ok) {
@@ -146,7 +154,6 @@ async function saveBlog(status) {
     clickedButton.textContent = "Saving...";
 
     try {
-        // Upload image if a new one was selected
         currentImageUrl = await uploadImage();
 
         const blogData = {
@@ -162,14 +169,15 @@ async function saveBlog(status) {
         };
 
         const url = editId
-            ? `/api/admin/blogs/${encodeURIComponent(editId)}`
-            : "/api/admin/blogs";
+            ? `${API_URL}/api/admin/blogs/${encodeURIComponent(editId)}`
+            : `${API_URL}/api/admin/blogs`;
 
         const response = await fetch(url, {
             method: editId ? "PUT" : "POST",
             headers: {
                 "Content-Type": "application/json"
             },
+            credentials: "include",
             body: JSON.stringify(blogData)
         });
 

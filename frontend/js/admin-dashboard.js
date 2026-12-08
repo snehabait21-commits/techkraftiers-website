@@ -1,12 +1,19 @@
 
 // =====================================
+// BACKEND URL
+// =====================================
+
+const API_URL = "https://techkraftiers-backend.onrender.com";
+
+
+// =====================================
 // ADMIN AUTHENTICATION
 // =====================================
 
 async function checkAdmin() {
     try {
-        const response = await fetch("/api/auth/me", {
-            credentials: "same-origin"
+        const response = await fetch(`${API_URL}/api/auth/me`, {
+            credentials: "include"
         });
 
         if (!response.ok) {
@@ -34,8 +41,8 @@ async function checkAdmin() {
 
 async function loadBlogs() {
     try {
-        const response = await fetch("/api/admin/blogs", {
-            credentials: "same-origin"
+        const response = await fetch(`${API_URL}/api/admin/blogs`, {
+            credentials: "include"
         });
 
         if (!response.ok) {
@@ -104,8 +111,8 @@ async function loadEnquiries() {
     `;
 
     try {
-        const response = await fetch("/api/admin/enquiries", {
-            credentials: "same-origin"
+        const response = await fetch(`${API_URL}/api/admin/enquiries`, {
+            credentials: "include"
         });
 
         const data = await response.json();
@@ -184,13 +191,13 @@ document.getElementById("enquiryTableBody").addEventListener("change", async (ev
 
     try {
         const response = await fetch(
-            `/api/admin/enquiries/${encodeURIComponent(enquiryId)}/status`,
+            `${API_URL}/api/admin/enquiries/${encodeURIComponent(enquiryId)}/status`,
             {
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json"
                 },
-                credentials: "same-origin",
+                credentials: "include",
                 body: JSON.stringify({ status })
             }
         );
@@ -229,10 +236,10 @@ document.getElementById("enquiryTableBody").addEventListener("click", async (eve
 
     try {
         const response = await fetch(
-            `/api/admin/enquiries/${encodeURIComponent(enquiryId)}`,
+            `${API_URL}/api/admin/enquiries/${encodeURIComponent(enquiryId)}`,
             {
                 method: "DELETE",
-                credentials: "same-origin"
+                credentials: "include"
             }
         );
 
@@ -312,9 +319,9 @@ document.getElementById("addBlogNav").addEventListener("click", () => {
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
     try {
-        await fetch("/api/auth/logout", {
+        await fetch(`${API_URL}/api/auth/logout`, {
             method: "POST",
-            credentials: "same-origin"
+            credentials: "include"
         });
 
         window.location.href = "admin-login.html";
@@ -352,10 +359,10 @@ document.getElementById("blogTableBody").addEventListener("click", async (event)
 
         try {
             const response = await fetch(
-                `/api/admin/blogs/${encodeURIComponent(blogId)}`,
+                `${API_URL}/api/admin/blogs/${encodeURIComponent(blogId)}`,
                 {
                     method: "DELETE",
-                    credentials: "same-origin"
+                    credentials: "include"
                 }
             );
 

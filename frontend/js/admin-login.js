@@ -1,4 +1,6 @@
 
+const API_URL = "https://techkraftiers-backend.onrender.com";
+
 const loginForm = document.getElementById("loginForm");
 const message = document.getElementById("message");
 const loginBtn = document.getElementById("loginBtn");
@@ -14,12 +16,12 @@ loginForm.addEventListener("submit", async (event) => {
     message.textContent = "";
 
     try {
-        const response = await fetch("/api/auth/login", {
+        const response = await fetch(`${API_URL}/api/auth/login`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            credentials: "same-origin",
+            credentials: "include",
             body: JSON.stringify({ email, password })
         });
 

@@ -3,6 +3,8 @@
    TECHKRAFTIERS DYNAMIC BLOG SYSTEM
 ===================================== */
 
+const API_URL = "https://techkraftiers-backend.onrender.com";
+
 let article = null;
 let allBlogs = [];
 
@@ -32,7 +34,7 @@ async function loadArticle() {
 
     try {
         const response = await fetch(
-            `/api/blogs/${encodeURIComponent(blogSlug)}`
+            `${API_URL}/api/blogs/${encodeURIComponent(blogSlug)}`
         );
 
         const data = await response.json();
@@ -43,30 +45,24 @@ async function loadArticle() {
 
         article = data.blog;
 
-        // Update page title
         document.title =
             article.title + " | Techkraftiers Academy";
 
-        // Article category
         document.getElementById("articleCategory").textContent =
             article.category || "Technology";
 
-        // Article title
         document.getElementById("articleTitle").textContent =
             article.title || "";
 
-        // Article introduction
         document.getElementById("articleIntro").textContent =
             article.excerpt || "";
 
-        // Publishing date
         document.getElementById("articleMeta").textContent =
             formatDate(article.publishedAt);
 
-            document.getElementById("articleAuthor").textContent =
-    article.author || "Techkraftiers Academy";
+        document.getElementById("articleAuthor").textContent =
+            article.author || "Techkraftiers Academy";
 
-        // Cover image
         const articleImage =
             document.getElementById("articleImage");
 
@@ -79,15 +75,12 @@ async function loadArticle() {
             this.src = "images/logooo.jpeg";
         };
 
-        // Article tags
         document.getElementById("articleTags").textContent =
             article.category || "";
 
-        // Full article content
         document.getElementById("articleContent").innerHTML =
             article.content || "<p>No article content available.</p>";
 
-        // Reading time
         const words = article.content
             ? article.content
                 .replace(/<[^>]*>/g, " ")
@@ -102,7 +95,6 @@ async function loadArticle() {
         document.getElementById("readingTime").textContent =
             readingMinutes + " min read";
 
-        // Generate article features
         generateTOC();
         await generateRelatedArticles();
 
@@ -189,7 +181,6 @@ function generateTOC() {
     if (headings.length === 0) {
         toc.textContent = "No contents available.";
     }
-
 }
 
 
@@ -208,7 +199,7 @@ async function generateRelatedArticles() {
 
     try {
 
-        const response = await fetch("/api/blogs");
+        const response = await fetch(`${API_URL}/api/blogs`);
 
         const data = await response.json();
 
@@ -218,7 +209,6 @@ async function generateRelatedArticles() {
 
         allBlogs = data.blogs || [];
 
-        // Prefer articles from the same category
         const otherBlogs = allBlogs.filter(
             blog => blog.slug !== article.slug
         );
@@ -302,7 +292,6 @@ async function generateRelatedArticles() {
         container.innerHTML =
             "<p>Unable to load related articles.</p>";
     }
-
 }
 
 
@@ -364,7 +353,6 @@ function shareArticle(platform) {
     if (shareUrl) {
         window.open(shareUrl, "_blank", "noopener,noreferrer");
     }
-
 }
 
 
@@ -385,14 +373,12 @@ function copyArticleLink() {
         alert("Please copy the article URL from your browser.");
 
     }
-
 }
 
 
 /* =====================================
    ENQUIRY FORM
 ===================================== */
-
 
 const enquiryForm = document.getElementById("articleEnquiryForm");
 
@@ -412,18 +398,18 @@ if (enquiryForm) {
         submitButton.textContent = "Submitting...";
 
         try {
-            const response = await fetch("/api/enquiries", {
+            const response = await fetch(`${API_URL}/api/enquiries`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-    name,
-    phone,
-    email,
-    message,
-    blogTitle: article?.title || ""
-})
+                    name,
+                    phone,
+                    email,
+                    message,
+                    blogTitle: article?.title || ""
+                })
             });
 
             const data = await response.json();
@@ -450,7 +436,6 @@ if (enquiryForm) {
         }
     });
 }
-
 
 
 /* =====================================

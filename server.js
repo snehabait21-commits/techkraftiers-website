@@ -15,6 +15,7 @@ const enquiryRoutes = require("./backend/routes/enquiryRoutes");
 dotenv.config();
 
 const app = express();
+app.set("trust proxy", 1);
 
 // Security and middleware
 app.use(helmet({
@@ -22,7 +23,7 @@ app.use(helmet({
 }));
 
 app.use(cors({
-    origin: true,
+    origin: "https://techkraftiers.netlify.app",
     credentials: true
 }));
 
@@ -38,11 +39,11 @@ app.use(session({
         mongoUrl: process.env.MONGODB_URI
     }),
     cookie: {
-        httpOnly: true,
-        secure: false, // Set true when deployed with HTTPS
-        sameSite: "lax",
-        maxAge: 1000 * 60 * 60 * 8
-    }
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+    maxAge: 1000 * 60 * 60 * 8
+}
 }));
 
 // Serve existing frontend
