@@ -366,9 +366,84 @@ if(c){v=S[c.dataset.i][1];ct=v;var on=$('.sg button.on',c);lvl=on?on.dataset.k:'
 $('#eqt').textContent=a.textContent.trim();sel.value=v;d.showModal()},true);
 $('#eqx').onclick=function(){d.close()};
 d.addEventListener('click',function(e){if(e.target===d)d.close()});
-$('#eqf').onsubmit=function(e){e.preventDefault();var g=function(i){return $(i).value.trim()};
-var m='Hi Techkraftiers Digital, '+$('#eqt').textContent+'. Please call me back. Name: '+g('#en')+'. Phone: '+g('#ep')+(g('#ee')?'. Email: '+g('#ee'):'')+'. I am a: '+$('#er').value+'. Interested in: '+sel.value+(lvl&&sel.value===ct?' ('+lvl+' level)':'')+'. Best time to call: '+$('#et').value+(g('#em')?'. Note: '+g('#em'):'')+'.';
-window.open('https://wa.me/917738415492?text='+encodeURIComponent(m),'_blank');d.close();e.target.reset()}})();
+$('#eqf').onsubmit = async function(e) {
+    e.preventDefault();
+
+    var g = function(i) {
+        return $(i).value.trim();
+    };
+
+    var name = g('#en');
+    var phone = g('#ep');
+    var email = g('#ee');
+    var course = sel.value;
+    var userType = $('#er').value;
+    var bestTime = $('#et').value;
+    var extraNote = g('#em');
+
+    var message =
+        'I am a: ' + userType +
+        '. Interested in: ' + course +
+        '. Best time to call: ' + bestTime +
+        (lvl && sel.value === ct ? ' (' + lvl + ' level)' : '') +
+        (extraNote ? '. Note: ' + extraNote : '');
+
+    var whatsappMessage =
+        'Hi Techkraftiers Digital, ' + $('#eqt').textContent +
+        '. Please call me back. Name: ' + name +
+        '. Phone: ' + phone +
+        (email ? '. Email: ' + email : '') +
+        '. ' + message;
+
+    var submitButton = e.target.querySelector('button[type="submit"]');
+
+    try {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Submitting...';
+
+        var response = await fetch(
+            'https://techkraftiers-backend.onrender.com/api/enquiries',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: name,
+                    phone: phone,
+                    email: email,
+                    subject: course,
+                    message: message,
+                    blogTitle: ''
+                })
+            }
+        );
+
+        var data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Unable to submit enquiry.');
+        }
+
+        window.open(
+            'https://wa.me/917738415492?text=' +
+            encodeURIComponent(whatsappMessage),
+            '_blank'
+        );
+
+        alert('Thank you! Your enquiry has been submitted successfully.');
+
+        d.close();
+        e.target.reset();
+
+    } catch (error) {
+        console.error('Enquiry submission error:', error);
+        alert(error.message || 'Something went wrong. Please try again.');
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Request a call back';
+    }
+};})();
 
 /* 25 PAY BY QR. EDIT: put your real UPI ID and name on the next line */
 (function(){var d=$('#py');if(!d)return;
@@ -571,3 +646,77 @@ split(h)})();
 
 /* OUR PROGRAMS: 3D tilt on the two cards */
 if(window.VanillaTilt&&!red&&matchMedia('(hover:hover)').matches){VanillaTilt.init($$('.pgc'),{max:6,speed:500,glare:true,'max-glare':.18,scale:1.02})}
+
+/* =====================================
+   HOMEPAGE CONTACT ENQUIRY FORM
+===================================== */
+
+(function () {
+
+    const enquiryForm = document.getElementById("f");
+
+    if (!enquiryForm) return;
+
+    enquiryForm.addEventListener("submit", async function (e) {
+
+        e.preventDefault();
+
+        const submitButton = enquiryForm.querySelector('button[type="submit"]');
+
+        const name = document.getElementById("n").value.trim();
+        const email = document.getElementById("e").value.trim();
+        const phone = document.getElementById("p").value.trim();
+        const course = document.getElementById("s").value;
+        const userMessage = document.getElementById("m").value.trim();
+
+        const message = userMessage || `Interested in course: ${course}`;
+
+        try {
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Submitting...";
+
+            const response = await fetch(
+                "https://techkraftiers-backend.onrender.com/api/enquiries",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        phone,
+                        subject: course,
+                        message,
+                        blogTitle: ""
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to submit enquiry.");
+            }
+
+            alert("Thank you! Your enquiry has been submitted successfully.");
+
+            enquiryForm.reset();
+
+        } catch (error) {
+
+            console.error("Homepage enquiry error:", error);
+
+            alert(error.message || "Something went wrong. Please try again.");
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Enquiry";
+
+        }
+
+    });
+
+})();

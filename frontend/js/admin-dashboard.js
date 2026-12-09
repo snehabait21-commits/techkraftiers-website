@@ -167,6 +167,67 @@ async function loadJobs() {
     }
 }
 
+
+ // =====================================
+ // EDIT AND DELETE JOBS
+ // =====================================
+
+document.getElementById("jobTableBody").addEventListener("click", async (event) => {
+
+    const editButton = event.target.closest(".edit-job-btn");
+    const deleteButton = event.target.closest(".delete-job-btn");
+
+    // EDIT JOB
+    if (editButton) {
+
+        const jobId = editButton.dataset.id;
+
+        window.location.href = `admin-job-editor.html?id=${encodeURIComponent(jobId)}`;
+
+        return;
+    }
+
+    // DELETE JOB
+    if (deleteButton) {
+
+        const jobId = deleteButton.dataset.id;
+
+        const confirmDelete = confirm("Are you sure you want to delete this job opening?");
+
+        if (!confirmDelete) return;
+
+        try {
+
+            const response = await fetch(`${API_URL}/api/jobs/admin/${encodeURIComponent(jobId)}`, {
+
+                method: "DELETE",
+
+                credentials: "include"
+
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to delete job.");
+            }
+
+            alert("Job opening deleted successfully!");
+
+            loadJobs();
+
+        } catch (error) {
+
+            console.error("Delete job error:", error);
+
+            alert(error.message || "Something went wrong.");
+
+        }
+    }
+
+});
+
+
 // =====================================
 // LOAD ENQUIRIES
 // =====================================
@@ -338,29 +399,40 @@ const jobsSection = document.getElementById("jobs");
 const navLinks = document.querySelectorAll(".sidebar nav a");
 
 
+
 function showSection(section) {
 
     blogsSection.style.display = section === "blogs" ? "block" : "none";
     enquiriesSection.style.display = section === "enquiries" ? "block" : "none";
     jobsSection.style.display = section === "jobs" ? "block" : "none";
 
+    document.getElementById("applications").style.display =
+        section === "applications" ? "block" : "none";
+
     navLinks.forEach(link => link.classList.remove("active"));
 
     if (section === "enquiries") {
+
         document.getElementById("enquiriesNav").classList.add("active");
         loadEnquiries();
 
-        } else if (section === "jobs") {
-    document.getElementById("jobsNav").classList.add("active");
-    loadJobs();
+    } else if (section === "jobs") {
 
+        document.getElementById("jobsNav").classList.add("active");
+        loadJobs();
 
+    } else if (section === "applications") {
+
+        document.getElementById("applicationsNav").classList.add("active");
+        loadApplications();
 
     } else {
+
         document.querySelector('.sidebar nav a[href="#blogs"]').classList.add("active");
         loadBlogs();
     }
 }
+
 
 
 document.getElementById("enquiriesNav").addEventListener("click", (event) => {
@@ -371,6 +443,10 @@ document.getElementById("enquiriesNav").addEventListener("click", (event) => {
 document.getElementById("jobsNav").addEventListener("click", (event) => {
     event.preventDefault();
     showSection("jobs");
+});
+document.getElementById("applicationsNav").addEventListener("click", (event) => {
+    event.preventDefault();
+    showSection("applications");
 });
 
 document.querySelector('.sidebar nav a[href="#blogs"]').addEventListener("click", (event) => {
@@ -396,6 +472,14 @@ document.getElementById("addBlogNav").addEventListener("click", () => {
     window.location.href = "admin-blog-editor.html";
 });
 
+
+ // =====================================
+ // ADD NEW JOB
+ // =====================================
+
+document.getElementById("addJobBtn").addEventListener("click", () => {
+    window.location.href = "admin-job-editor.html";
+});
 
 // =====================================
 // LOGOUT
@@ -481,6 +565,142 @@ function escapeHTML(value) {
     })[char]);
 }
 
+// =====================================
+// LOAD JOB APPLICATIONS
+// =====================================
+
+
+async function loadApplications() {
+
+    const tableBody = document.getElementById("applicationTableBody");
+
+    tableBody.innerHTML = `
+        <tr>
+            <td colspan="7">Loading applications...</td>
+        </tr>
+    `;
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/api/job-applications/admin/all`,
+            {
+                credentials: "include"
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load applications.");
+        }
+
+        const applications = data.applications || [];
+
+        if (applications.length === 0) {
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="7">No applications received yet.</td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        tableBody.innerHTML = applications.map(application => `
+            <tr>
+                <td>${escapeHTML(application.fullName)}</td>
+
+                <td>${escapeHTML(application.job?.title || "Job unavailable")}</td>
+
+                <td>${escapeHTML(application.email)}</td>
+
+                <td>${escapeHTML(application.phone)}</td>
+
+                <td>${escapeHTML(application.experience || "Fresher")}</td>
+
+                <td>
+                    <a href="${API_URL}/api/job-applications/admin/${encodeURIComponent(application._id)}/resume"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Download Resume
+                    </a>
+                </td>
+
+                <td>
+                    <select
+                        class="application-status-select"
+                        data-id="${escapeHTML(application._id)}"
+                    >
+                        ${["New", "Reviewed", "Shortlisted", "Rejected"].map(status => `
+                            <option value="${status}" ${application.status === status ? "selected" : ""}>
+                                ${status}
+                            </option>
+                        `).join("")}
+                    </select>
+                </td>
+            </tr>
+        `).join("");
+
+    } catch (error) {
+
+        console.error("Application loading error:", error);
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="7">Unable to load applications. Please try again.</td>
+            </tr>
+        `;
+    }
+}
+
+
+document.getElementById("applicationTableBody").addEventListener("change", async function (event) {
+
+    if (!event.target.classList.contains("application-status-select")) {
+        return;
+    }
+
+    const select = event.target;
+    const applicationId = select.dataset.id;
+    const newStatus = select.value;
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/api/job-applications/admin/${encodeURIComponent(applicationId)}/status`,
+            {
+                method: "PATCH",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    status: newStatus
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to update status.");
+        }
+
+        alert("Application status updated successfully!");
+
+    } catch (error) {
+
+        console.error("Status update error:", error);
+
+        alert(error.message || "Unable to update application status.");
+
+        loadApplications();
+
+    }
+
+});
 
 // START
 checkAdmin();

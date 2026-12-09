@@ -9,11 +9,12 @@ const enquirySchema = new mongoose.Schema(
             trim: true
         },
         email: {
-            type: String,
-            required: true,
-            trim: true,
-            lowercase: true
-        },
+    type: String,
+    required: false,
+    trim: true,
+    lowercase: true,
+    default: ""
+},
         phone: {
             type: String,
             trim: true

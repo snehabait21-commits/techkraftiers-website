@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Editor | Techkraftiers Academy</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin-blog-editor.css">
+</head>
+<body>
+
+<div class="editor-page">
+
+    <header class="editor-header">
+        <div>
+            <h2>Techkraftiers <span>Academy</span></h2>
+            <p>CAREER MANAGEMENT</p>
+        </div>
+
+        <a href="admin-dashboard.html" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </header>
+
+    <main class="editor-container">
+
+        <div class="page-heading">
+            <div>
+                <h1 id="editorHeading">Create New Job Opening</h1>
+                <p>Add a new career opportunity to your academy website.</p>
+            </div>
+        </div>
+
+        <form id="jobForm">
+
+            <div class="editor-layout">
+
+                <!-- LEFT: JOB DETAILS -->
+                <section class="editor-main">
+
+                    <div class="form-card">
+
+                        <label for="jobTitle">Job Title *</label>
+                        <input type="text" id="jobTitle"
+                            placeholder="Example: Digital Marketing Executive"
+                            required>
+
+                        <label for="jobDescription">Job Description *</label>
+                        <textarea id="jobDescription" rows="8"
+                            placeholder="Describe the job role..."
+                            required></textarea>
+
+                        <label for="jobResponsibilities">Responsibilities</label>
+                        <textarea id="jobResponsibilities" rows="7"
+                            placeholder="Enter each responsibility on a new line"></textarea>
+
+                        <label for="jobRequirements">Requirements</label>
+                        <textarea id="jobRequirements" rows="7"
+                            placeholder="Enter each requirement on a new line"></textarea>
+
+                    </div>
+
+                </section>
+
+                <!-- RIGHT: JOB SETTINGS -->
+                <aside class="editor-sidebar">
+
+                    <div class="form-card">
+
+                        <h3>Job Settings</h3>
+
+                        <label for="jobCategory">Category *</label>
+                        <select id="jobCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="technology">Technology</option>
+                            <option value="design">Design</option>
+                            <option value="management">Management</option>
+                            <option value="other">Other</option>
+                        </select>
+
+                        <label for="employmentType">Employment Type *</label>
+                        <select id="employmentType" required>
+                            <option value="">Select Type</option>
+                            <option value="Full-Time">Full-Time</option>
+                            <option value="Part-Time">Part-Time</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Remote">Remote</option>
+                        </select>
+
+                        <label for="jobLocation">Location *</label>
+                        <input type="text" id="jobLocation"
+                            placeholder="Example: Navi Mumbai / Remote"
+                            required>
+
+                    </div>
+
+                    <div class="form-card">
+
+                        <h3>Publish Opening</h3>
+
+                        <button type="button" class="draft-btn" id="saveDraftBtn">
+                            Save as Draft
+                        </button>
+
+                        <button type="button" class="publish-btn" id="publishBtn">
+                            Publish Opening
+                        </button>
+
+                        <p id="formMessage"></p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</div>
+
+<script src="js/admin-job-editor.js"></script>
+
+</body>
+</html>

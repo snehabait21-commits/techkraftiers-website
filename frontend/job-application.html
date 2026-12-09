@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Application | Techkraftiers Academy</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/career.css">
+
+</head>
+
+<body>
+
+    <main class="application-page">
+
+        <div class="application-container">
+
+            <div class="application-heading">
+                <span>CAREER OPPORTUNITY</span>
+                <h1>Apply for This Position</h1>
+                <p>
+                    Take the next step in your career journey.
+                    Fill in your details and submit your application.
+                </p>
+            </div>
+
+            <form id="applicationForm" enctype="multipart/form-data">
+
+                <input type="hidden" id="jobId" name="jobId">
+
+                <div class="application-field">
+                    <label for="fullName">Full Name *</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="application-row">
+
+                    <div class="application-field">
+                        <label for="email">Email Address *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+
+                    <div class="application-field">
+                        <label for="phone">Phone Number *</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                            pattern="[0-9+\-\s()]{7,20}"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="application-row">
+
+                    <div class="application-field">
+                        <label for="experience">Experience *</label>
+                        <select id="experience" name="experience" required>
+                            <option value="Fresher">Fresher</option>
+                            <option value="0-1 Years">0–1 Years</option>
+                            <option value="1-3 Years">1–3 Years</option>
+                            <option value="3+ Years">3+ Years</option>
+                        </select>
+                    </div>
+
+                    <div class="application-field">
+                        <label for="qualification">Highest Qualification *</label>
+                        <input
+                            type="text"
+                            id="qualification"
+                            name="qualification"
+                            placeholder="e.g. BSc IT, BCom, MBA"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="application-field">
+                    <label for="coverLetter">Cover Letter</label>
+                    <textarea
+                        id="coverLetter"
+                        name="coverLetter"
+                        rows="5"
+                        placeholder="Tell us why you are interested in this position..."
+                    ></textarea>
+                </div>
+
+                <div class="application-field">
+                    <label for="resume">Upload Resume *</label>
+
+                    <input
+                        type="file"
+                        id="resume"
+                        name="resume"
+                        accept=".pdf,.doc,.docx"
+                        required
+                    >
+
+                    <small>Accepted formats: PDF, DOC, DOCX. Maximum size: 5 MB.</small>
+                </div>
+
+                <button type="submit" id="submitApplication">
+                    Submit Application
+                </button>
+
+                <p id="applicationMessage"></p>
+
+            </form>
+
+        </div>
+
+    </main>
+<script src="js/job-application.js"></script>
+</body>
+</html>

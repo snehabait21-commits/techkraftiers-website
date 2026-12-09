@@ -239,6 +239,62 @@ router.get("/admin/all", requireAdmin, async (req, res) => {
 });
 
 // =====================================
+// UPDATE APPLICATION STATUS (ADMIN)
+// =====================================
+
+router.patch("/admin/:id/status", requireAdmin, async (req, res) => {
+
+    try {
+
+        const allowedStatuses = [
+            "New",
+            "Reviewed",
+            "Shortlisted",
+            "Rejected"
+        ];
+
+        const { status } = req.body;
+
+        if (!allowedStatuses.includes(status)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid application status."
+            });
+        }
+
+        const application = await JobApplication.findByIdAndUpdate(
+            req.params.id,
+            { status },
+            { new: true, runValidators: true }
+        );
+
+        if (!application) {
+            return res.status(404).json({
+                success: false,
+                message: "Application not found."
+            });
+        }
+
+        res.json({
+            success: true,
+            message: "Application status updated successfully!",
+            application
+        });
+
+    } catch (error) {
+
+        console.error("Status update error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Unable to update application status."
+        });
+
+    }
+
+});
+
+// =====================================
 // DOWNLOAD JOB APPLICATION RESUME
 // =====================================
 

@@ -95,20 +95,69 @@
     document.documentElement.style.overflow = '';
   }
 
-  wrap.querySelector('.tkp-x').onclick = close;
-  wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
-  addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-
-  wrap.querySelector('#tkpF').onsubmit = function (e) {
+  wrap.querySelector('#tkpF').onsubmit = async function (e) {
     e.preventDefault();
-    var m = 'Hi Techkraftiers, I would like a call back. Name: ' + wrap.querySelector('#tkpN').value.trim() +
-            '. Phone: ' + wrap.querySelector('#tkpP').value.trim() +
-            '. Interested in: ' + sel.value + '.';
-    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(m), '_blank');
-    close();
-    e.target.reset();
-    if (cur) sel.value = cur;
-  };
+
+    var name = wrap.querySelector('#tkpN').value.trim();
+    var phone = wrap.querySelector('#tkpP').value.trim();
+    var course = sel.value;
+
+    var message = 'Interested in course: ' + course;
+
+    var whatsappMessage =
+        'Hi Techkraftiers, I would like a call back. Name: ' + name +
+        '. Phone: ' + phone +
+        '. Interested in: ' + course + '.';
+
+    var submitButton = e.target.querySelector('button[type="submit"]');
+
+    try {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Submitting...';
+
+        var response = await fetch(
+            'https://techkraftiers-backend.onrender.com/api/enquiries',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: name,
+                    phone: phone,
+                    email: '',
+                    subject: course,
+                    message: message,
+                    blogTitle: ''
+                })
+            }
+        );
+
+        var data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Unable to submit enquiry.');
+        }
+
+        window.open(
+            'https://wa.me/' + WA + '?text=' + encodeURIComponent(whatsappMessage),
+            '_blank'
+        );
+
+        alert('Thank you! Your enquiry has been submitted successfully.');
+        close();
+        e.target.reset();
+
+        if (cur) sel.value = cur;
+
+    } catch (error) {
+        console.error('Popup enquiry error:', error);
+        alert(error.message || 'Something went wrong. Please try again.');
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Request a call back';
+    }
+};
 
   setTimeout(open, DELAY);
 })();

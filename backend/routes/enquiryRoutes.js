@@ -9,7 +9,7 @@ router.post("/", async (req, res) => {
     try {
         const { name, email, phone, subject, message, blogTitle } = req.body;
 
-        if (!name || !email || !message) {
+        if (!name || !message) {
             return res.status(400).json({
                 success: false,
                 message: "Name, email and message are required."
