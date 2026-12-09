@@ -2,13 +2,21 @@
 const express = require("express");
 const multer = require("multer");
 const path = require("path");
-const fs = require("fs");
+const { createClient } = require("@supabase/supabase-js");
 
 const Job = require("../models/Job");
 const JobApplication = require("../models/JobApplication");
 
 const router = express.Router();
 
+// =====================================
+// SUPABASE CONNECTION
+// =====================================
+
+const supabase = createClient(
+    process.env.SUPABASE_URL,
+    process.env.SUPABASE_SECRET_KEY
+);
 
 // =====================================
 // ADMIN AUTHENTICATION
@@ -16,7 +24,7 @@ const router = express.Router();
 
 function requireAdmin(req, res, next) {
 
-    if (!req.session.adminId) {
+    if (!req.session || !req.session.adminId) {
         return res.status(401).json({
             success: false,
             message: "Please login first."
@@ -26,35 +34,11 @@ function requireAdmin(req, res, next) {
     next();
 }
 
-
 // =====================================
 // RESUME UPLOAD SETTINGS
 // =====================================
 
-const uploadDirectory = path.join(
-    __dirname,
-    "../uploads/resumes"
-);
-
-fs.mkdirSync(uploadDirectory, { recursive: true });
-
-const storage = multer.diskStorage({
-
-    destination: function (req, file, cb) {
-        cb(null, uploadDirectory);
-    },
-
-    filename: function (req, file, cb) {
-
-        const uniqueName =
-            Date.now() + "-" +
-            Math.round(Math.random() * 1E9) +
-            path.extname(file.originalname).toLowerCase();
-
-        cb(null, uniqueName);
-    }
-
-});
+const storage = multer.memoryStorage();
 
 const upload = multer({
 
@@ -71,14 +55,15 @@ const upload = multer({
         const extension = path.extname(file.originalname).toLowerCase();
 
         if (!allowedExtensions.includes(extension)) {
-            return cb(new Error("Only PDF, DOC and DOCX resumes are allowed."));
+            return cb(new Error(
+                "Only PDF, DOC and DOCX resumes are allowed."
+            ));
         }
 
         cb(null, true);
     }
 
 });
-
 
 // =====================================
 // SUBMIT JOB APPLICATION
@@ -101,13 +86,9 @@ router.post("/", (req, res, next) => {
 
 }, async (req, res) => {
 
-    let uploadedFilePath = null;
+    let uploadedStoragePath = null;
 
     try {
-
-        if (req.file) {
-            uploadedFilePath = req.file.path;
-        }
 
         if (!req.file) {
             return res.status(400).json({
@@ -145,6 +126,39 @@ router.post("/", (req, res, next) => {
             });
         }
 
+        // Create unique resume filename
+
+        const extension = path.extname(
+            req.file.originalname
+        ).toLowerCase();
+
+        const fileName =
+            Date.now() + "-" +
+            Math.round(Math.random() * 1E9) +
+            extension;
+
+        uploadedStoragePath = `applications/${fileName}`;
+
+        // Upload resume to private Supabase bucket
+
+        const { error: uploadError } = await supabase
+            .storage
+            .from("candidate-resumes")
+            .upload(
+                uploadedStoragePath,
+                req.file.buffer,
+                {
+                    contentType: req.file.mimetype,
+                    upsert: false
+                }
+            );
+
+        if (uploadError) {
+            throw uploadError;
+        }
+
+        // Save application details in MongoDB
+
         const application = await JobApplication.create({
 
             job: job._id,
@@ -154,10 +168,7 @@ router.post("/", (req, res, next) => {
             experience,
             qualification,
             coverLetter,
-            resume: path.relative(
-                path.join(__dirname, ".."),
-                req.file.path
-            )
+            resume: uploadedStoragePath
 
         });
 
@@ -169,8 +180,21 @@ router.post("/", (req, res, next) => {
 
     } catch (error) {
 
-        if (uploadedFilePath && fs.existsSync(uploadedFilePath)) {
-            fs.unlinkSync(uploadedFilePath);
+        // Remove uploaded file if saving application fails
+
+        if (uploadedStoragePath) {
+
+            try {
+
+                await supabase
+                    .storage
+                    .from("candidate-resumes")
+                    .remove([uploadedStoragePath]);
+
+            } catch (cleanupError) {
+                console.error("Resume cleanup error:", cleanupError);
+            }
+
         }
 
         console.error("Job application error:", error);
@@ -183,7 +207,6 @@ router.post("/", (req, res, next) => {
     }
 
 });
-
 
 // =====================================
 // GET ALL APPLICATIONS (ADMIN)
@@ -214,12 +237,15 @@ router.get("/admin/all", requireAdmin, async (req, res) => {
     }
 
 });
+
 // =====================================
 // DOWNLOAD JOB APPLICATION RESUME
 // =====================================
 
 router.get("/admin/:id/resume", requireAdmin, async (req, res) => {
+
     try {
+
         const application = await JobApplication.findById(req.params.id);
 
         if (!application || !application.resume) {
@@ -229,33 +255,28 @@ router.get("/admin/:id/resume", requireAdmin, async (req, res) => {
             });
         }
 
-        const resumePath = path.resolve(__dirname, "../", application.resume);
+        const { data, error } = await supabase
+            .storage
+            .from("candidate-resumes")
+            .createSignedUrl(application.resume, 60);
 
-        const uploadDirectory = path.resolve(__dirname, "../uploads/resumes");
-
-        if (!resumePath.startsWith(uploadDirectory + path.sep)) {
-            return res.status(403).json({
-                success: false,
-                message: "Invalid resume path."
-            });
+        if (error) {
+            throw error;
         }
 
-        if (!fs.existsSync(resumePath)) {
-            return res.status(404).json({
-                success: false,
-                message: "Resume file not found."
-            });
-        }
-
-        res.download(resumePath);
+        res.redirect(data.signedUrl);
 
     } catch (error) {
+
         console.error("Resume download error:", error);
 
         res.status(500).json({
             success: false,
             message: "Unable to download resume."
         });
+
     }
+
 });
+
 module.exports = router;

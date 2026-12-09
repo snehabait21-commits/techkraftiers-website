@@ -20,6 +20,7 @@
   "homepage": "https://github.com/snehabait21-commits/techkraftiers-website#readme",
   "description": "",
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "bcryptjs": "^3.0.3",
     "connect-mongo": "^6.0.0",
     "cors": "^2.8.6",
