@@ -12,6 +12,7 @@ const authRoutes = require("./backend/routes/authRoutes");
 const adminRoutes = require("./backend/routes/adminRoutes");
 const enquiryRoutes = require("./backend/routes/enquiryRoutes");
 const jobRoutes = require("./backend/routes/jobRoutes");
+const jobApplicationRoutes = require("./backend/routes/jobApplicationRoutes");
 
 dotenv.config();
 
@@ -60,6 +61,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/jobs", jobRoutes);
+app.use("/api/job-applications", jobApplicationRoutes);
 
 // Basic test route
 app.get("/api/test", (req, res) => {
