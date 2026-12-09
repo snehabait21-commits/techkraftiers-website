@@ -214,5 +214,48 @@ router.get("/admin/all", requireAdmin, async (req, res) => {
     }
 
 });
+// =====================================
+// DOWNLOAD JOB APPLICATION RESUME
+// =====================================
 
+router.get("/admin/:id/resume", requireAdmin, async (req, res) => {
+    try {
+        const application = await JobApplication.findById(req.params.id);
+
+        if (!application || !application.resume) {
+            return res.status(404).json({
+                success: false,
+                message: "Resume not found."
+            });
+        }
+
+        const resumePath = path.resolve(__dirname, "../", application.resume);
+
+        const uploadDirectory = path.resolve(__dirname, "../uploads/resumes");
+
+        if (!resumePath.startsWith(uploadDirectory + path.sep)) {
+            return res.status(403).json({
+                success: false,
+                message: "Invalid resume path."
+            });
+        }
+
+        if (!fs.existsSync(resumePath)) {
+            return res.status(404).json({
+                success: false,
+                message: "Resume file not found."
+            });
+        }
+
+        res.download(resumePath);
+
+    } catch (error) {
+        console.error("Resume download error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Unable to download resume."
+        });
+    }
+});
 module.exports = router;
