@@ -94,6 +94,22 @@
     wrap.classList.remove('open');
     document.documentElement.style.overflow = '';
   }
+  // Close popup when clicking the X button
+wrap.querySelector('.tkp-x').addEventListener('click', close);
+
+// Close popup when clicking outside the popup
+wrap.addEventListener('click', function (e) {
+    if (e.target === wrap) {
+        close();
+    }
+});
+
+// Close popup when pressing Escape
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && wrap.classList.contains('open')) {
+        close();
+    }
+});
 
   wrap.querySelector('#tkpF').onsubmit = async function (e) {
     e.preventDefault();

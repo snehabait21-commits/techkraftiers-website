@@ -43,10 +43,69 @@ async function loadArticle() {
             throw new Error("Article not found.");
         }
 
-        article = data.blog;
+        
+article = data.blog;
 
-        document.title =
-            article.title + " | Techkraftiers Academy";
+// Dynamic SEO title
+document.title =
+    article.title + " | Techkraftiers Academy";
+
+// Dynamic meta description
+const metaDescription =
+    article.excerpt ||
+    "Read technology and IT career articles from Techkraftiers Academy, Nerul, Navi Mumbai.";
+
+let descriptionTag =
+    document.querySelector('meta[name="description"]');
+
+if (!descriptionTag) {
+    descriptionTag = document.createElement("meta");
+    descriptionTag.name = "description";
+    document.head.appendChild(descriptionTag);
+}
+
+descriptionTag.content = metaDescription
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 160);
+
+// Dynamic canonical URL
+const canonicalURL =
+    window.location.origin +
+    window.location.pathname +
+    "?slug=" + encodeURIComponent(article.slug || blogSlug);
+
+let canonicalTag =
+    document.querySelector('link[rel="canonical"]');
+
+if (!canonicalTag) {
+    canonicalTag = document.createElement("link");
+    canonicalTag.rel = "canonical";
+    document.head.appendChild(canonicalTag);
+}
+
+canonicalTag.href = canonicalURL;
+
+// Dynamic social sharing metadata
+function setOGTag(property, content) {
+    let tag = document.querySelector(
+        `meta[property="${property}"]`
+    );
+
+    if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute("property", property);
+        document.head.appendChild(tag);
+    }
+
+    tag.content = content;
+}
+
+setOGTag("og:title", article.title);
+setOGTag("og:description", descriptionTag.content);
+setOGTag("og:url", canonicalURL);
+setOGTag("og:image", article.coverImage || "");
+
 
         document.getElementById("articleCategory").textContent =
             article.category || "Technology";
@@ -78,8 +137,18 @@ async function loadArticle() {
         document.getElementById("articleTags").textContent =
             article.category || "";
 
-        document.getElementById("articleContent").innerHTML =
-            article.content || "<p>No article content available.</p>";
+        // Format Markdown content into clean HTML
+marked.setOptions({
+    breaks: true,
+    gfm: true
+});
+
+const formattedContent = marked.parse(
+    article.content || "No article content available."
+);
+
+document.getElementById("articleContent").innerHTML =
+    DOMPurify.sanitize(formattedContent);
 
         const words = article.content
             ? article.content
