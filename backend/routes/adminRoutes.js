@@ -135,7 +135,7 @@ router.post("/upload", (req, res) => {
 
         res.json({
             success: true,
-            imageUrl: `/uploads/blogs/${req.file.filename}`
+            imageUrl: `https://techkraftiers-backend.onrender.com/uploads/blogs/${req.file.filename}`
         });
     });
 });
