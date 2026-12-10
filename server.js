@@ -21,7 +21,10 @@ app.set("trust proxy", 1);
 
 // Security and middleware
 app.use(helmet({
-    contentSecurityPolicy: false
+    contentSecurityPolicy: false,
+    crossOriginResourcePolicy: {
+        policy: "cross-origin"
+    }
 }));
 
 
